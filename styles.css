@@ -224,3 +224,5 @@
       .snapshot .wide{grid-column:1/-1}
       .card .outcome{font-size:13.5px;font-weight:600;color:var(--ink-soft);margin:0 0 10px;line-height:1.5}
       .case-hero.stockhero img{filter:sepia(.26) saturate(.92) contrast(1.02)}
+
+.gallery figure.pairfig figcaption{margin:0 0 9px}
