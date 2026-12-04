@@ -226,6 +226,7 @@
       .case-hero.stockhero img{filter:sepia(.26) saturate(.92) contrast(1.02)}
 
 .gallery figure.pairfig figcaption{margin:0 0 9px}
+.gallery figcaption:first-child{margin:0 0 9px}
 
 .pairrow{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px}
 @media(max-width:720px){.pairrow{grid-template-columns:1fr}}
