@@ -252,3 +252,7 @@
 .datapanel .dp-grid div span{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
 .datapanel .dp-grid div p{font-size:15px;line-height:1.55;color:var(--ink);margin:0}
 @media(max-width:720px){.addgrid{grid-template-columns:1fr}.methods-grid{grid-template-columns:1fr}.datapanel .dp-grid{grid-template-columns:1fr}}
+
+/* Round 24: Additional Work cards get the same filled pill as Featured Research cards */
+.addcard .openlink{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border:1px solid var(--btn);border-radius:999px;background:var(--btn);color:#faf6ea;min-height:40px}
+.addcard .openlink:hover{background:var(--btn-deep);border-color:var(--btn-deep)}
