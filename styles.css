@@ -100,7 +100,7 @@
       .backlink{display:inline-flex;align-items:center;gap:8px;background:none;border:none;font:inherit;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);cursor:pointer;padding:26px 0 6px;min-height:44px}
       .case .eyebrow{margin-top:26px}
       .case h1{font-family:var(--serif);font-weight:500;font-size:clamp(36px,5vw,58px);line-height:1.08;margin:0 0 18px;max-width:20ch}
-      .case .subtitle{font-size:18px;line-height:1.6;color:var(--ink-soft);max-width:62ch;margin:0 0 14px}
+      .case .subtitle{font-size:18px;line-height:1.6;color:var(--ink-soft);max-width:none;margin:0 0 14px}
       .case .confidential{font-size:13px;line-height:1.5;color:var(--muted);font-weight:600;margin:0 0 34px}
       .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid var(--card-line);border-bottom:1px solid var(--card-line);padding:20px 0;margin-bottom:36px}
       .meta div span{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
@@ -229,3 +229,25 @@
 
 .pairrow{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px}
 @media(max-width:720px){.pairrow{grid-template-columns:1fr}}
+
+/* Round 17 — UXR refactor */
+.secintro{font-size:15.5px;line-height:1.6;color:var(--ink-soft);max-width:68ch;margin:0 0 22px}
+.cardmeta{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;border-top:1px solid var(--card-line);padding-top:11px;margin-top:4px}
+.cardmeta div span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.cardmeta div p{font-size:13px;line-height:1.45;color:var(--ink-soft);margin:0}
+.addgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.addcard{display:block;background:var(--card);border:1px solid var(--card-line);border-radius:6px;padding:20px 22px;text-decoration:none;color:inherit;transition:transform .25s ease,box-shadow .25s ease}
+.addcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,31,29,.10)}
+.addcard h3{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.25;margin:0 0 8px;color:var(--ink)}
+.addcard p.intro{font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin:0 0 10px}
+.addcard p.outcome{font-size:14px;line-height:1.5;font-weight:600;color:var(--clay-text);margin:0 0 10px}
+.addcard p.tags{font-size:12px;letter-spacing:.06em;color:var(--muted);margin:0 0 12px}
+.methods-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--card-line);border:1px solid var(--card-line);border-radius:6px;overflow:hidden}
+.methods-grid div{background:var(--chip);padding:16px 18px}
+.methods-grid h3{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.methods-grid p{font-size:14px;line-height:1.55;color:var(--ink-soft);margin:0}
+.datapanel{background:var(--card);border:1px solid var(--card-line);border-radius:6px;padding:22px 24px;margin:0 0 14px}
+.datapanel .dp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 30px}
+.datapanel .dp-grid div span{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.datapanel .dp-grid div p{font-size:15px;line-height:1.55;color:var(--ink);margin:0}
+@media(max-width:720px){.addgrid{grid-template-columns:1fr}.methods-grid{grid-template-columns:1fr}.datapanel .dp-grid{grid-template-columns:1fr}}
