@@ -715,24 +715,14 @@ body.pdwork .blurstrip{background:linear-gradient(to bottom,rgba(248,241,225,.55
 .projpage .proj-title{font-family:var(--serif);font-weight:500;
   font-size:clamp(38px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;
   margin:0 0 18px}
-.pgallery{columns:3;column-gap:18px;margin-top:28px}
-.pgallery figure{break-inside:avoid;margin:0 0 18px;background:#fff;
-  padding:7px 7px 9px;border-radius:3px;
-  box-shadow:0 8px 18px rgba(74,52,24,.16)}
-.pgallery figure:nth-child(odd){rotate:-.8deg}
-.pgallery figure:nth-child(even){rotate:.7deg}
-.pgallery img{display:block;width:100%;height:auto;border-radius:2px}
 .bookhead{font-family:var(--serif);font-weight:500;
   font-size:clamp(26px,3.4vw,36px);letter-spacing:-.01em;margin:46px 0 2px}
 .videowrap{position:relative;aspect-ratio:16/9;margin:26px 0 4px;
   border-radius:4px;overflow:hidden;background:#111;
   box-shadow:0 10px 22px rgba(74,52,24,.18)}
 .videowrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media (max-width:1000px){.pgallery{columns:2}}
 @media (max-width:760px){
   .projpage{padding-top:40px}
-  .pgallery{column-gap:12px;margin-top:22px}
-  .pgallery figure{margin-bottom:12px}
 }
 
 /* ============================================================
@@ -784,4 +774,58 @@ body.pdwork .blurstrip{background:linear-gradient(to bottom,rgba(248,241,225,.55
   .college .stickerboard .sticker:nth-child(5),
   .college .stickerboard .sticker:nth-child(12){margin-left:-10px}
   .college .stickerboard .slabel{font-size:22px}
+}
+
+/* ============================================================
+   Round 50: project page galleries become carousels. One
+   framed stage per set, the current image's caption above it,
+   arrow buttons and a mono counter below. Sequential sets
+   that tell a story (the Green Egg Chaise development arc and
+   the wallCHAIR book) add a slim progress bar under the
+   controls. Scoped to the project pages (.projpage), which
+   exist only under body.pdwork, so the other pages are
+   untouched. No auto-advance; the reader drives.
+   ============================================================ */
+.carousel{margin-top:28px;max-width:880px}
+.carousel:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
+.car-cap{font-family:var(--mono);font-size:13px;letter-spacing:.04em;
+  color:#8a6d3b;margin:0 0 10px;min-height:1.35em}
+.car-stage{position:relative;background:#fff;padding:10px;border-radius:3px;
+  box-shadow:0 10px 22px rgba(74,52,24,.16);touch-action:pan-y}
+.car-stage::before{content:"";position:absolute;top:-12px;left:34px;z-index:2;
+  width:92px;height:26px;transform:rotate(-4deg);
+  background:linear-gradient(rgba(244,229,173,.92),rgba(237,219,156,.92));
+  box-shadow:0 1px 4px rgba(74,52,24,.20)}
+.car-slide{display:none;margin:0}
+.car-slide.is-active{display:block;animation:carfade .35s ease}
+.car-slide img{display:block;width:100%;height:min(66vh,620px);
+  object-fit:contain;border-radius:2px;background:#fff}
+@keyframes carfade{from{opacity:.2}to{opacity:1}}
+.car-nav{display:flex;align-items:center;gap:16px;margin-top:16px}
+.car-btn{appearance:none;border:1px solid rgba(74,52,24,.28);background:#fffdf4;
+  color:var(--ink);font-size:19px;line-height:1;min-width:46px;min-height:42px;
+  padding:8px 14px;border-radius:999px;cursor:pointer;
+  box-shadow:0 3px 8px rgba(74,52,24,.14)}
+.car-btn:hover:not(:disabled){transform:translateY(-1px);
+  box-shadow:0 5px 12px rgba(74,52,24,.18)}
+.car-btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.car-btn:disabled{opacity:.32;cursor:default;box-shadow:none}
+.car-count{font-family:var(--mono);font-size:13.5px;letter-spacing:.04em;
+  color:var(--ink-soft)}
+.car-progress{height:4px;border-radius:2px;background:rgba(74,52,24,.14);
+  margin-top:14px;overflow:hidden;max-width:880px}
+.car-bar{display:block;height:100%;width:0;background:#a5671f;border-radius:2px;
+  transition:width .3s ease}
+@media (max-width:760px){
+  .carousel{margin-top:22px}
+  .car-stage{padding:7px}
+  .car-stage::before{width:70px;height:21px;left:20px;top:-10px}
+  .car-slide img{height:min(56vh,470px)}
+  .car-btn{min-width:48px;min-height:46px;font-size:20px}
+  .car-nav{gap:13px}
+}
+@media (prefers-reduced-motion: reduce){
+  .car-slide.is-active{animation:none}
+  .car-bar{transition:none}
+  .car-btn:hover:not(:disabled){transform:none}
 }

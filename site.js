@@ -144,3 +144,62 @@
     }
   });
 })();
+
+/* Round 50: Product Design project page carousels. One slide at a
+   time on a framed stage; the caption above the stage and the mono
+   counter follow the active slide. Arrow buttons, left/right keys
+   while the carousel has focus, and horizontal swipe all drive it.
+   It stops at both ends (no wrap): the previous button is disabled
+   on the first slide and the next button on the last, which suits
+   the book and the process arcs. Narrative carousels also fill a
+   slim progress bar. No auto-advance. */
+(function () {
+  var cars = document.querySelectorAll('[data-carousel]');
+  if (!cars.length) { return; }
+  Array.prototype.forEach.call(cars, function (car) {
+    var slides = Array.prototype.slice.call(car.querySelectorAll('.car-slide'));
+    if (!slides.length) { return; }
+    var cap = car.querySelector('.car-cap');
+    var count = car.querySelector('.car-count');
+    var prev = car.querySelector('.car-prev');
+    var next = car.querySelector('.car-next');
+    var bar = car.querySelector('.car-bar');
+    var stage = car.querySelector('.car-stage');
+    var book = car.classList.contains('carousel-book');
+    var i = 0;
+    var show = function (n) {
+      i = Math.max(0, Math.min(n, slides.length - 1));
+      slides.forEach(function (s, k) {
+        s.classList.toggle('is-active', k === i);
+      });
+      var img = slides[i].querySelector('img');
+      if (cap && img) { cap.textContent = img.getAttribute('alt') || ''; }
+      if (count) {
+        count.textContent = book
+          ? 'Page ' + (i + 1) + ' of ' + slides.length
+          : (i + 1) + ' / ' + slides.length;
+      }
+      if (prev) { prev.disabled = i === 0; }
+      if (next) { next.disabled = i === slides.length - 1; }
+      if (bar) { bar.style.width = ((i + 1) / slides.length * 100) + '%'; }
+    };
+    if (prev) { prev.addEventListener('click', function () { show(i - 1); }); }
+    if (next) { next.addEventListener('click', function () { show(i + 1); }); }
+    car.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+    });
+    if (stage) {
+      var x0 = null;
+      stage.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+      stage.addEventListener('pointerup', function (e) {
+        if (x0 === null) { return; }
+        var dx = e.clientX - x0;
+        x0 = null;
+        if (Math.abs(dx) > 40) { show(dx < 0 ? i + 1 : i - 1); }
+      });
+      stage.addEventListener('pointercancel', function () { x0 = null; });
+    }
+    show(0);
+  });
+})();
