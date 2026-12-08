@@ -734,3 +734,54 @@ body.pdwork .blurstrip{background:linear-gradient(to bottom,rgba(248,241,225,.55
   .pgallery{column-gap:12px;margin-top:22px}
   .pgallery figure{margin-bottom:12px}
 }
+
+/* ============================================================
+   Round 49: the Product Design index board becomes a layered
+   sticker pile. On wider screens the twelve stickers leave the
+   flex flow and sit absolutely on a fixed-proportion canvas
+   (aspect-ratio on the board), each placed by the --px / --py /
+   --pw / --z custom properties in its inline style, so the
+   whole composition scales with the board width. Upper rows
+   carry the higher z values and shingle over the tops of the
+   row below (tape and photo tops only; the handwritten labels
+   sit at the bottom of each sticker and stay clear). Hover and
+   focus lift the sticker to the very front, keeping every piece
+   fully tappable. On phones the pile relaxes back into a loose
+   staggered two-column flow with small offsets and tucks.
+   Scoped to .college .stickerboard, so no other page changes.
+   ============================================================ */
+@media (min-width:761px){
+  .college .stickerboard{aspect-ratio:1200/1180;padding:30px 10px 22px}
+  .college .stickerboard .sticker{position:absolute;left:var(--px);top:var(--py);
+    width:var(--pw);max-width:none;z-index:var(--z,1);margin:0}
+  .college .stickerboard .sticker:hover,
+  .college .stickerboard .sticker:focus-visible{z-index:40}
+}
+@media (min-width:761px) and (max-width:1100px){
+  .college .stickerboard .slabel{font-size:23px}
+}
+@media (max-width:760px){
+  .college .stickerboard{display:flex;flex-wrap:wrap;gap:38px 16px;
+    justify-content:center;align-items:flex-start;padding:38px 2px 14px}
+  .college .stickerboard .sticker{position:relative;left:auto;top:auto;z-index:auto}
+  .college .stickerboard .sticker:nth-child(1){width:49%}
+  .college .stickerboard .sticker:nth-child(2){width:47%}
+  .college .stickerboard .sticker:nth-child(3){width:38%}
+  .college .stickerboard .sticker:nth-child(4){width:46%}
+  .college .stickerboard .sticker:nth-child(5){width:48%}
+  .college .stickerboard .sticker:nth-child(6){width:46%}
+  .college .stickerboard .sticker:nth-child(7){width:40%}
+  .college .stickerboard .sticker:nth-child(8){width:44%}
+  .college .stickerboard .sticker:nth-child(9){width:52%}
+  .college .stickerboard .sticker:nth-child(10){width:45%}
+  .college .stickerboard .sticker:nth-child(11){width:30%}
+  .college .stickerboard .sticker:nth-child(12){width:46%}
+  .college .stickerboard .sticker:nth-child(even){margin-top:30px}
+  .college .stickerboard .sticker:nth-child(3){margin-top:-4px}
+  .college .stickerboard .sticker:nth-child(7){margin-top:-8px}
+  .college .stickerboard .sticker:nth-child(11){margin-top:-14px}
+  .college .stickerboard .sticker:nth-child(2),
+  .college .stickerboard .sticker:nth-child(5),
+  .college .stickerboard .sticker:nth-child(12){margin-left:-10px}
+  .college .stickerboard .slabel{font-size:22px}
+}
