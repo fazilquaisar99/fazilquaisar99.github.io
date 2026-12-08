@@ -685,3 +685,52 @@ body.pdwork .blurstrip{background:linear-gradient(to bottom,rgba(248,241,225,.55
 .rcard .cardmeta{margin:0}
 .rcard .cardfoot{display:flex;justify-content:space-between;align-items:center;
   gap:12px;margin:16px 0 0}
+
+/* ============================================================
+   Round 48: Product Design splits into an index (college.html)
+   plus twelve project pages with full galleries. The footer
+   becomes navigation only: small, light, muted, a hairline
+   divider, no call to action, identical on every page.
+   ============================================================ */
+
+/* ---------- nav-only footer ---------- */
+.sitefoot{max-width:1250px;margin:76px auto 0;padding:26px 32px 44px;
+  border-top:1px solid var(--line)}
+.footnav{display:grid;grid-template-columns:repeat(3,minmax(0,230px));gap:22px 48px}
+.footnav h3{font-size:12px;font-weight:600;letter-spacing:.06em;
+  text-transform:lowercase;color:var(--muted);margin:0 0 10px}
+.footnav ul{list-style:none;margin:0;padding:0}
+.footnav li{margin:0 0 7px}
+.footnav a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500}
+.footnav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){
+  .sitefoot{margin-top:56px;padding:22px 20px 38px}
+  .footnav{grid-template-columns:1fr 1fr;gap:20px 30px}
+}
+
+/* ---------- product design project pages ---------- */
+.projpage{padding:52px 0 8px}
+.projpage .backrow{margin:0 0 20px}
+.projpage .backrow.end{margin:30px 0 0}
+.projpage .proj-title{font-family:var(--serif);font-weight:500;
+  font-size:clamp(38px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;
+  margin:0 0 18px}
+.pgallery{columns:3;column-gap:18px;margin-top:28px}
+.pgallery figure{break-inside:avoid;margin:0 0 18px;background:#fff;
+  padding:7px 7px 9px;border-radius:3px;
+  box-shadow:0 8px 18px rgba(74,52,24,.16)}
+.pgallery figure:nth-child(odd){rotate:-.8deg}
+.pgallery figure:nth-child(even){rotate:.7deg}
+.pgallery img{display:block;width:100%;height:auto;border-radius:2px}
+.bookhead{font-family:var(--serif);font-weight:500;
+  font-size:clamp(26px,3.4vw,36px);letter-spacing:-.01em;margin:46px 0 2px}
+.videowrap{position:relative;aspect-ratio:16/9;margin:26px 0 4px;
+  border-radius:4px;overflow:hidden;background:#111;
+  box-shadow:0 10px 22px rgba(74,52,24,.18)}
+.videowrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:1000px){.pgallery{columns:2}}
+@media (max-width:760px){
+  .projpage{padding-top:40px}
+  .pgallery{column-gap:12px;margin-top:22px}
+  .pgallery figure{margin-bottom:12px}
+}
