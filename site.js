@@ -203,3 +203,54 @@
     show(0);
   });
 })();
+
+/* Round 54: the sticky outcome strip (.ostrip) repeats the Outcome
+   block (.pull) that closes each case study. Fade the strip out as
+   the real Outcome block reaches the strip's line, and back in if
+   the reader scrolls back up, so the two never overlap or read as
+   a duplicate. The release line is computed from the strip's own
+   height (offsetHeight, so the fade transform cannot feed back
+   into the check) with a viewport-relative floor. On small screens
+   the strip is
+   static and far above the Outcome block by the time it arrives,
+   so hiding it then is never visible. */
+(function () {
+  var strip = document.querySelector('.ostrip');
+  var pull = document.querySelector('.pull');
+  if (!strip || !pull) { return; }
+  var check = function () {
+    /* Release line: just below the stuck strip, but never less than
+       60% of the viewport height. The Outcome block sits near the
+       foot of the page, so on taller screens it cannot scroll all
+       the way up to the strip; the strip releases as the block
+       arrives in the upper viewport instead. */
+    var line = Math.max(92 + strip.offsetHeight + 12,
+                        Math.round(window.innerHeight * 0.6));
+    var hit = pull.getBoundingClientRect().top <= line;
+    strip.classList.toggle('oend', hit);
+  };
+  window.addEventListener('scroll', check, { passive: true });
+  /* Every image that finishes loading can move the Outcome block;
+     re-check on each load (capture phase catches image loads). */
+  document.addEventListener('load', check, true);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(check); }
+  window.addEventListener('resize', check);
+  window.addEventListener('load', function () {
+    check();
+    setTimeout(check, 1000);
+  });
+  /* Layout can still shift after the last scroll event (images and
+     fonts settling), which fires no scroll event. An observer on
+     the Outcome block re-runs the check whenever the block moves
+     through the release region for any reason. */
+  if ('IntersectionObserver' in window) {
+    var line0 = Math.max(92 + strip.offsetHeight + 12,
+                         Math.round(window.innerHeight * 0.6));
+    var oio = new IntersectionObserver(function () { check(); }, {
+      rootMargin: '0px 0px -' + Math.max(0, window.innerHeight - line0) + 'px 0px',
+      threshold: [0, 0.25, 0.5, 0.75, 1]
+    });
+    oio.observe(pull);
+  }
+  check();
+})();

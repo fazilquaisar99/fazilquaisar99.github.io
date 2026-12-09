@@ -881,6 +881,68 @@ body.pdwork .blurstrip{background:linear-gradient(to bottom,rgba(248,241,225,.55
   .cv-jobhead{flex-direction:column;gap:0}
   .cv-dates{margin-bottom:4px}
 }
-.cv-download{margin:18px 0 0}
-.cv-dl{display:inline-flex;align-items:center;background:#111;color:#fff;text-decoration:none;border-radius:999px;padding:11px 22px;font-size:14px;font-weight:600;min-height:44px}
-.cv-dl:hover{background:var(--blue-deep)}
+/* Round 54: the CV download is the page's primary action. It sits
+   below the contact line with real air around it: a filled pill in
+   the site's button language, a download arrow, and a quiet mono
+   caption. The first CV section's own top margin adds the space
+   below. */
+.cv-download{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:32px 0 2px}
+.cv-dl{display:inline-flex;align-items:center;gap:10px;background:#111;color:#fff;
+  text-decoration:none;border-radius:999px;padding:13px 26px;font-size:14.5px;
+  font-weight:600;min-height:48px;box-shadow:0 8px 20px rgba(17,17,17,.16);
+  transition:background .25s ease,transform .25s ease,box-shadow .25s ease}
+.cv-dl:hover{background:var(--blue-deep);transform:translateY(-1px);
+  box-shadow:0 12px 24px rgba(17,17,17,.18)}
+.cv-dl svg{flex:none}
+.cv-dl-note{font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+
+/* ============ ROUND 54: photo sets become scrapbook galleries ============
+   On the Product Design project pages, the project photos now sit
+   in a static gallery of taped prints (caption above each photo,
+   all visible at once), while presentation and book material stays
+   in carousels (the wallCHAIR book, the Green Egg Chaise deck, and
+   the other projects' boards and pages). Scoped to .projpage,
+   which exists only under body.pdwork. */
+.pgallery{display:grid;grid-template-columns:1fr 1fr;gap:34px 26px;
+  margin-top:28px;max-width:880px;align-items:start}
+.pg-item{position:relative;margin:0;background:#fff;padding:10px;
+  border-radius:3px;box-shadow:0 10px 22px rgba(74,52,24,.16)}
+.pg-item::before{content:"";position:absolute;top:-12px;left:34px;z-index:2;
+  width:92px;height:26px;transform:rotate(-4deg);
+  background:linear-gradient(rgba(244,229,173,.92),rgba(237,219,156,.92));
+  box-shadow:0 1px 4px rgba(74,52,24,.20)}
+.pg-item:nth-child(odd){transform:rotate(-.6deg)}
+.pg-item:nth-child(even){transform:rotate(.55deg)}
+.pg-item:nth-child(3n)::before{left:auto;right:34px;transform:rotate(3deg)}
+.pg-cap{font-family:var(--mono);font-size:13px;letter-spacing:.04em;
+  color:#8a6d3b;margin:0 0 10px}
+.pg-item img{display:block;width:100%;height:auto;border-radius:2px;
+  background:#fff}
+@media (max-width:760px){
+  .pgallery{grid-template-columns:1fr;gap:26px;margin-top:22px}
+  .pg-item{padding:7px}
+  .pg-item::before{width:70px;height:21px;left:20px;top:-10px}
+  .pg-item:nth-child(3n)::before{left:auto;right:20px}
+}
+
+/* Round 54 (corners): document, board and screen images keep their
+   corners. The rounded, overflow-clipped figure and hero treatments
+   are for photographs; heroes and figures marked .doc get square
+   corners, no clip and no hover crop, and book/presentation pages
+   inside carousels lose the 2px radius for the same reason. */
+.gallery figure.doc{overflow:visible;border-radius:0}
+.gallery figure.doc img{border-radius:0}
+.gallery figure.doc:hover img{transform:none}
+.case-hero.doc{border-radius:2px}
+.carousel-book .car-slide img{border-radius:0}
+
+/* Round 54 (outcome strip): the sticky strip fades out as the
+   page's own Outcome block (.pull) reaches it, so the outcome is
+   never duplicated or covered. site.js toggles .oend. */
+.ostrip{transition:opacity .35s ease,transform .35s ease}
+.ostrip.oend{opacity:0;transform:translateY(-8px);pointer-events:none;
+  visibility:hidden;
+  transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
+@media (prefers-reduced-motion: reduce){
+  .ostrip,.ostrip.oend{transition:none}
+}
