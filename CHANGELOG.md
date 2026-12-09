@@ -690,3 +690,13 @@ The Design 3 fitted-GIF sizing (78vh cap, lightbox for full-size reading) was re
 **QA.** cv.html rendered in headless Chromium at 1280px and 390px: no horizontal overflow. A pre-round backup sits at ~/workspace/portfolio-live-v3-backup-pre-round59.
 
 **Files changed.** cv.html, assets/fazil-quaisar-cv.pdf, CHANGELOG.md.
+
+## Round 60 — Homepage card pill spacing evened (2026-12-09)
+
+**The defect (Fazil: "The view case study on the website isn't spaced evenly on the cards").** Measured in headless Chromium at 1280px and 390px: the research cards' "View case study" pill is wrapped in `.cardfoot`, whose only rule was `margin-top:auto` — with no minimum gap, the pill sat flush against the meta grid (0px gap) on Research 2 and Research 3, while Research 1 had 66px and Research 4 had 19px. The design cards were uniform at 14px (the tags margin). Bottom gap was already a uniform 25px everywhere.
+
+**Fix (styles.css only).** `.addcard .cardfoot` now reads `margin:auto 2px 0;padding-top:18px` — the 2px side inset matches the meta grid's, and the 18px top padding guarantees a minimum separation while `margin-top:auto` keeps the pill pinned to the card bottom. `.addcard p.tags` bottom margin raised 14px → 18px so the design cards share the same 18px minimum.
+
+**QA.** Re-measured locally at 1280px and 390px after the fix: minimum gap above the pill is 18px on all 8 cards at both widths (larger gaps on Research 1/4 at desktop are the bottom-pinning slack in equal-height rows; the pills align across each row), bottom gap 25px everywhere, no horizontal overflow. A pre-round backup sits at ~/workspace/portfolio-live-v3-backup-pre-round60.
+
+**Files changed.** styles.css, CHANGELOG.md.
