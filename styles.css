@@ -467,9 +467,15 @@ img.warm{filter:sepia(.12) saturate(1.05)}
   text-decoration:none;padding:10px 13px;border-radius:999px;min-height:44px;white-space:nowrap}
 .tablink:hover{background:var(--panel)}
 .tablink.current{color:var(--blue)}
-.tabmenu{position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,6px);
+/* Round 55: the menu sits flush against the tab (top:100%, no gap)
+   so the pointer's hover path from the button into the panel is
+   continuous — the old 8px offset broke :hover mid-move and the
+   menu shut before it could be reached. The extra 8px moved into
+   the panel's top padding, so the links rest in exactly the same
+   place as before; only the panel's top edge rises to meet the tab. */
+.tabmenu{position:absolute;top:100%;left:50%;transform:translate(-50%,6px);
   min-width:272px;max-width:86vw;background:#fff;border:1px solid var(--line);border-radius:18px;
-  box-shadow:0 18px 44px rgba(17,17,17,.13);padding:7px;z-index:80;
+  box-shadow:0 18px 44px rgba(17,17,17,.13);padding:15px 7px 7px;z-index:80;
   opacity:0;visibility:hidden;pointer-events:none;
   transition:opacity .18s ease,transform .18s ease,visibility .18s}
 .tab:last-of-type .tabmenu{left:auto;right:-4px;transform:translate(0,6px)}
@@ -883,9 +889,10 @@ body.pdwork .blurstrip{background:linear-gradient(to bottom,rgba(248,241,225,.55
 }
 /* Round 54: the CV download is the page's primary action. It sits
    below the contact line with real air around it: a filled pill in
-   the site's button language, a download arrow, and a quiet mono
-   caption. The first CV section's own top margin adds the space
-   below. */
+   the site's button language with a download arrow. The first CV
+   section's own top margin adds the space below. (Round 55: the
+   "One page · PDF" caption beside the pill was removed at Fazil's
+   request; the button, its spacing, and the PDF are unchanged.) */
 .cv-download{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:32px 0 2px}
 .cv-dl{display:inline-flex;align-items:center;gap:10px;background:#111;color:#fff;
   text-decoration:none;border-radius:999px;padding:13px 26px;font-size:14.5px;
@@ -894,7 +901,6 @@ body.pdwork .blurstrip{background:linear-gradient(to bottom,rgba(248,241,225,.55
 .cv-dl:hover{background:var(--blue-deep);transform:translateY(-1px);
   box-shadow:0 12px 24px rgba(17,17,17,.18)}
 .cv-dl svg{flex:none}
-.cv-dl-note{font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.02em}
 
 /* ============ ROUND 54: photo sets become scrapbook galleries ============
    On the Product Design project pages, the project photos now sit
