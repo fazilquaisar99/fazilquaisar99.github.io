@@ -680,3 +680,13 @@ The Design 3 fitted-GIF sizing (78vh cap, lightbox for full-size reading) was re
 **Files changed.** research-1.html, research-2.html, cv.html, assets/fazil-quaisar-cv.pdf, CHANGELOG.md. No em dashes in any site copy added this round.
 
 **Typo fix (same round).** The resume DOCX's Research skills row read "WCAGs," a typo this round's CV sync initially copied into cv.html and the PDF. The DOCX was corrected to "WCAG" (singular), cv.html's skills row now reads "Human Factors, WCAG, AI Moderation Tools," and assets/fazil-quaisar-cv.pdf was regenerated from the corrected DOCX and re-verified: exactly 1 page, containing "Human Factors, WCAG," and no "WCAGs" anywhere. The accessibility bullet's "rating findings against WCAG." was already singular and is unchanged.
+
+## Round 59 — CV summary synced to the reconciled resume (2026-12-09)
+
+**Summary only.** Fazil's Google Doc resume rewrite was reconciled back to the verified resume wording, keeping one improvement: the new summary opening. cv.html's Professional Summary now matches the final DOCX (~/workspace/your_files/resume-edit/Fazil-Quaisar-Resume-Edited.docx) verbatim: "Mixed-Methods UX Researcher and Product Designer at Ipsos, with 4+ years leading end-to-end research for 10+ Fortune 100 clients in tech, healthcare, and finance, mostly on AI, AR/VR, wearables, and medical products. Studies run fast: 10 to 150+ participants, findings back in as fast as 3 days." Nothing else on cv.html changed.
+
+**PDF regenerated.** assets/fazil-quaisar-cv.pdf was regenerated from the final DOCX and verified: exactly 1 page, containing "with 4+ years leading end-to-end research."
+
+**QA.** cv.html rendered in headless Chromium at 1280px and 390px: no horizontal overflow. A pre-round backup sits at ~/workspace/portfolio-live-v3-backup-pre-round59.
+
+**Files changed.** cv.html, assets/fazil-quaisar-cv.pdf, CHANGELOG.md.
