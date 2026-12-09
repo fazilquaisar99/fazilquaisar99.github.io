@@ -89,7 +89,7 @@
   if (reduce || !('IntersectionObserver' in window)) { return; }
 
   var sel = '.card, .addcard, .case-hero, .datapanel, .snapshot, .methodrow,' +
-            ' .gallery figure, .indexbox, .sec-head, .secintro, .about-card,' +
+            ' .gallery figure, .indexbox, .sec-head, .secintro, .about-card, .sowhat,' +
             ' .csec, .methods-grid > div, .nextrow, .processflow,' +
             ' .hero .eyebrow, .hero .display, .hero .lede, .cta h2,' +
             ' .pull, .vizfig, .statrow, .fwcards, .storyphoto, .sticker, .proj';
