@@ -157,19 +157,6 @@ h1.display{font-family:var(--serif);font-weight:500;font-size:clamp(50px,6.6vw,8
 .methods-grid h3{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:lowercase;color:var(--muted);margin:0 0 7px}
 .methods-grid p{font-size:14.5px;line-height:1.6;color:var(--ink-soft);margin:0}
 
-/* ---------- all-projects index (homepage + case pages) ---------- */
-.indexbox{border-top:1px dashed var(--dashed);padding:38px 0 10px;margin:58px 0 0}
-.indexbox h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.2vw,36px);letter-spacing:-.01em;margin:0 0 8px}
-.indexbox p.lead{font-size:15.5px;line-height:1.6;color:var(--ink-soft);margin:0 0 20px;max-width:62ch}
-.indexgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 40px}
-.indexgrid h3{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:lowercase;color:var(--muted);margin:12px 0 8px}
-.indexgrid ul{list-style:none;margin:0;padding:0}
-.indexgrid li{border-top:1px dashed var(--dashed)}
-.indexgrid a{display:flex;justify-content:space-between;align-items:center;gap:12px;
-  padding:13px 2px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:48px}
-.indexgrid a:hover{color:var(--blue)}
-.indexgrid a span:last-child{color:var(--blue);font-weight:700}
-
 /* ---------- footer ---------- */
 .cta{max-width:1250px;margin:96px auto 0;padding:0 32px 72px;text-align:left}
 .cta h2{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5vw,64px);
@@ -253,8 +240,8 @@ body.view-case .case{display:block}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
 .gallery figure{margin:0;display:flex;flex-direction:column}
 .gallery figure.wide{grid-column:1/-1}
-.gallery figcaption{order:-1;font-size:13.5px;line-height:1.5;color:var(--muted);font-weight:500;margin:0 0 10px}
-.gallery img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:20px;background:var(--img-bg)}
+.gallery figcaption{order:-1;font-size:13.5px;line-height:1.5;color:var(--muted);font-weight:500;margin:0 0 10px;padding:0 6px}
+.gallery img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--img-bg)}
 .enlarge{display:block}
 .enlarge img{cursor:zoom-in}
 .pairrow{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:26px}
@@ -293,7 +280,6 @@ body.view-case .case{display:block}
   .grid{grid-template-columns:1fr}
   .addgrid{grid-template-columns:1fr}
   .methods-grid{grid-template-columns:1fr}
-  .indexgrid{grid-template-columns:1fr}
   .gallery{grid-template-columns:1fr}
   .datapanel .dp-grid{grid-template-columns:1fr}
   .csec{grid-template-columns:1fr;gap:6px}
@@ -371,7 +357,7 @@ p.note{font-family:var(--hand);font-weight:600;font-size:25px;line-height:1.1;co
 img.warm{filter:sepia(.12) saturate(1.05)}
 
 /* gallery hover: gentle scale, caption gains emphasis */
-.gallery figure{overflow:hidden;border-radius:20px}
+.gallery figure{overflow:hidden;border-radius:10px}
 .gallery figure img{transition:transform .5s ease}
 .gallery figure:hover img{transform:scale(1.025)}
 .gallery figcaption{transition:color .3s ease}
@@ -501,10 +487,6 @@ img.warm{filter:sepia(.12) saturate(1.05)}
 .tabmenu a:hover{background:var(--panel);color:var(--blue)}
 .tabmenu a.current{color:var(--blue);font-weight:700}
 
-/* index box: room for the College column */
-@media (min-width:761px){
-  .indexgrid{grid-template-columns:1fr 1fr 1fr}
-}
 
 /* ---------- college work page ---------- */
 .college-head{padding:54px 0 4px}
@@ -828,4 +810,45 @@ body.pdwork .blurstrip{background:linear-gradient(to bottom,rgba(248,241,225,.55
   .car-slide.is-active{animation:none}
   .car-bar{transition:none}
   .car-btn:hover:not(:disabled){transform:none}
+}
+
+/* ============ ROUND 51: desktop cleanup ============
+   Overlap fixes, uniform homepage cards, nameless collage board,
+   footer spread, Design 3 viewport fit. */
+
+/* Handwritten notes: sized to their content and given clear space, so the
+   rotated note and its arrow never strike through the text they annotate.
+   (.about-card p.note-me also fixes a specificity bug: the old .note-me
+   margin never applied because .about-card p out-specified it.) */
+.about-card p.note-me{display:inline-block;max-width:240px;margin:2px 0 20px 104px;transform:rotate(-3deg)}
+.note-work{display:inline-block;margin:4px 0 20px 4px}
+@media (max-width:760px){
+  .about-card p.note-me{margin-left:76px}
+}
+
+/* wallCHAIR project page: the rotated handwritten line gets room to swing */
+.proj-note{margin:10px 0 16px 4px}
+
+/* Homepage cards: equal heights per row, foot pinned to the bottom */
+.addcard{display:flex;flex-direction:column}
+.addcard .addbody{flex:1;display:flex;flex-direction:column}
+.addcard .cardfoot{margin-top:auto}
+.addbody>.openlink{margin-top:auto;align-self:flex-start}
+@media (min-width:761px){
+  .grid .card:nth-child(even),.addgrid .addcard:nth-child(even){margin-top:0}
+}
+
+/* Product Design board: one collage composition at every width */
+.college .stickerboard{display:block;aspect-ratio:1200/1180}
+.college .stickerboard .sticker:nth-child(n){position:absolute;left:var(--px);top:var(--py);width:var(--pw);z-index:var(--z);margin:0}
+.college .stickerboard .sticker:hover,.college .stickerboard .sticker:focus-visible{z-index:40}
+
+/* Footer nav: spread the three link columns across the container */
+.footnav{justify-content:space-between}
+
+/* Design 3 audit images: whole image inside the viewport on larger screens;
+   phones keep full column width and let the height follow. */
+@media (min-width:761px){
+  .gallery figure.d3fit a{display:flex;justify-content:center}
+  .gallery figure.d3fit img{width:auto;height:auto;max-width:100%;max-height:78vh}
 }
