@@ -149,7 +149,7 @@ h1.display{font-family:var(--serif);font-weight:500;font-size:clamp(50px,6.6vw,8
 .addcard h3{font-family:var(--sans);font-weight:700;font-size:21px;letter-spacing:-.01em;line-height:1.25;margin:0 0 8px}
 .addcard p.intro{font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin:0 0 10px}
 .addcard p.outcome{font-size:14px;line-height:1.5;font-weight:600;color:var(--ink);margin:0 0 10px}
-.addcard p.tags{font-size:12.5px;font-weight:500;letter-spacing:.03em;text-transform:lowercase;color:var(--muted);margin:0 0 14px}
+.addcard p.tags{font-size:12.5px;font-weight:500;letter-spacing:.03em;text-transform:lowercase;color:var(--muted);margin:0 0 18px}
 
 /* how I work */
 .methods-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 38px}
@@ -848,7 +848,7 @@ body.pdwork .blurstrip{background:linear-gradient(to bottom,rgba(248,241,225,.55
 /* Homepage cards: equal heights per row, foot pinned to the bottom */
 .addcard{display:flex;flex-direction:column}
 .addcard .addbody{flex:1;display:flex;flex-direction:column}
-.addcard .cardfoot{margin-top:auto}
+.addcard .cardfoot{margin:auto 2px 0;padding-top:18px}
 .addbody>.openlink{margin-top:auto;align-self:flex-start}
 @media (min-width:761px){
   .grid .card:nth-child(even),.addgrid .addcard:nth-child(even){margin-top:0}
