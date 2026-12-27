@@ -59,7 +59,18 @@
     });
     document.addEventListener('click', function () { closeTabs(null); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { closeTabs(null); }
+      if (e.key === 'Escape') {
+        var openBtn = document.querySelector('[data-tab].open .tabbtn');
+        closeTabs(null);
+        if (openBtn) { openBtn.focus(); }
+      }
+    });
+    /* A resize across breakpoints repositions the panels (fixed
+       full-width on phones); close rather than leave one stranded. */
+    var tabRzT;
+    window.addEventListener('resize', function () {
+      clearTimeout(tabRzT);
+      tabRzT = setTimeout(function () { closeTabs(null); }, 150);
     });
   }
 

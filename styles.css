@@ -962,3 +962,86 @@ body.pdwork .blurstrip{background:linear-gradient(to bottom,rgba(248,241,225,.55
 @media (prefers-reduced-motion: reduce){
   .ostrip,.ostrip.oend{transition:none}
 }
+
+/* ============================================================
+   Round 56: responsive translation pass (320–1440).
+   The About link pushed the one-row header past phone widths,
+   dropdown panels clipped at the left edge, and several link
+   targets sat under 44px. Header wraps to two rows on phones
+   with full-width dropdown panels; targets grow; hover-only
+   motion is disabled where there is no hover. Design, copy,
+   heroes and metadata are unchanged.
+   ============================================================ */
+html,body{overflow-x:clip}
+img,svg,video,iframe{max-width:100%}
+.brandmark{min-height:44px}
+.tabmenu a{display:flex;align-items:center;min-height:44px}
+.card .openlink,.addcard .openlink{min-height:44px}
+.toTop{display:inline-flex;align-items:center;min-height:44px}
+.footnav li{margin:0}
+.footnav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 0}
+.cta a.btn{min-height:44px}
+.car-btn{min-height:44px}
+.sticker{min-width:44px;min-height:44px}
+.scrib svg,.scribc svg{left:0;width:100%}
+
+/* no hover: no hover lift/scale left stuck after a tap */
+@media (hover:none){
+  .card:hover,.addcard:hover,.car-btn:hover:not(:disabled),.cv-dl:hover{transform:none}
+  .card:hover .media img,.addcard:hover .media img,.gallery figure:hover img{transform:none}
+  .sticker:hover{transform:rotate(var(--rot))}
+  .touch:hover::before,.touch:hover::after{opacity:0}
+}
+
+/* tablet: ease the two-column hero and methods grid */
+@media (min-width:761px) and (max-width:900px){
+  .hero{gap:36px;padding:56px 0 52px}
+  h1.display{font-size:clamp(44px,6vw,58px)}
+  .about-card{padding:24px}
+  .about-card img.portrait{width:160px;height:160px}
+  .methods-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .snapshot{gap:20px}
+}
+
+/* phones: two-row header, full-width dropdown panels */
+@media (max-width:640px){
+  body{padding-top:132px}
+  .topbar{flex-wrap:wrap;padding:10px 16px 8px;row-gap:2px}
+  .brandmark{order:1}
+  .touch{order:2;margin-left:auto}
+  .mainnav{order:3;flex:1 1 100%;margin-left:0;justify-content:space-between;gap:0}
+  .tabbtn,.tablink{font-size:13px;padding:9px 8px;min-height:44px}
+  .blurstrip{height:152px}
+  .tabmenu,.tab:last-of-type .tabmenu{position:fixed;left:16px;right:16px;top:112px;
+    min-width:0;max-width:none;transform:translateY(6px)}
+  .tab.open .tabmenu,.tab:last-of-type.open .tabmenu{transform:translateY(0)}
+  .proj{scroll-margin-top:124px}
+}
+@media (max-width:640px) and (hover:hover) and (pointer:fine){
+  .tab:hover .tabmenu,.tab:focus-within .tabmenu,
+  .tab:last-of-type:hover .tabmenu,.tab:last-of-type:focus-within .tabmenu{transform:translateY(0)}
+}
+@media (max-width:400px){
+  .tabbtn,.tablink{font-size:12px;padding:8px 5px}
+  .wrap{padding:0 16px}
+  .sitefoot{padding-left:16px;padding-right:16px}
+  h1.display{font-size:46px}
+  .case h1,.college-title,.cv-name{font-size:38px}
+  .case .subtitle,.college .lede{font-size:17px}
+  .about-card{padding:22px}
+  .about-card img.portrait{width:144px;height:144px}
+  .about-card p.note-me{margin-left:48px}
+  .snapshot{gap:18px 16px}
+  .processflow .pstep{flex:1 1 calc(50% - 26px)}
+  .footnav{gap:14px 20px}
+  .nextrow a{padding:12px 16px}
+}
+/* standalone text links: taller hit area, same layout */
+.secintro a,.cv-contact a{display:inline-block;padding:13px 2px;margin:-13px 0}
+
+@media (max-width:360px){
+  .mainnav .tablink[href="college.html"]{white-space:normal;text-align:center;
+    line-height:1.15;max-width:68px}
+}
+.tabbtn,.tablink{justify-content:center;min-width:44px}
+.footnav a{min-width:44px}
