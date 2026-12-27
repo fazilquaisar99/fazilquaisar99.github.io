@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" role="img" aria-label="Illustrative workshop board about understanding AI credits and tokens">
+<defs><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#d8d8d2"/></pattern></defs>
+<rect width="1200" height="780" rx="18" fill="#fdfdfc"/><rect width="1200" height="780" rx="18" fill="url(#dots)"/>
+<text x="36" y="54" font-family="Inter, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#111111">Making sense of AI credits</text>
+<rect x="908" y="26" width="256" height="34" rx="17" fill="#2f54eb"/><text x="1036" y="49" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="#ffffff">ILLUSTRATIVE BOARD</text>
+<g font-family="Inter, Helvetica, sans-serif">
+<rect x="36" y="92" width="344" height="48" rx="10" fill="#111111"/><text x="208" y="123" text-anchor="middle" font-size="16" font-weight="700" letter-spacing="1" fill="#ffffff">UNDERSTAND</text>
+<rect x="428" y="92" width="344" height="48" rx="10" fill="#111111"/><text x="600" y="123" text-anchor="middle" font-size="16" font-weight="700" letter-spacing="1" fill="#ffffff">USE</text>
+<rect x="820" y="92" width="344" height="48" rx="10" fill="#111111"/><text x="992" y="123" text-anchor="middle" font-size="16" font-weight="700" letter-spacing="1" fill="#ffffff">PLAN</text>
+<g font-size="19" font-weight="600" fill="#222222" text-anchor="middle">
+<g transform="rotate(-1.2 208 205)"><rect x="52" y="162" width="312" height="86" rx="8" fill="#dceaff"/><text x="208" y="199">What is a credit?</text><text x="208" y="226">What is a token?</text></g>
+<g transform="rotate(1 208 320)"><rect x="52" y="277" width="312" height="86" rx="8" fill="#ffe9a8"/><text x="208" y="326">What counts as use?</text></g>
+<g transform="rotate(-.7 208 435)"><rect x="52" y="392" width="312" height="86" rx="8" fill="#e8f3e8"/><text x="208" y="441">Where does the balance live?</text></g>
+<g transform="rotate(1 600 205)"><rect x="444" y="162" width="312" height="86" rx="8" fill="#ffe9a8"/><text x="600" y="199">Who can spend credits?</text><text x="600" y="226">Who approves?</text></g>
+<g transform="rotate(-1 600 320)"><rect x="444" y="277" width="312" height="86" rx="8" fill="#e8f3e8"/><text x="600" y="326">What happens at zero?</text></g>
+<g transform="rotate(.8 600 435)"><rect x="444" y="392" width="312" height="86" rx="8" fill="#f3d1e8"/><text x="600" y="441">Admin view / end-user view</text></g>
+<g transform="rotate(-.8 992 205)"><rect x="836" y="162" width="312" height="86" rx="8" fill="#e8f3e8"/><text x="992" y="199">SMB to enterprise</text><text x="992" y="226">different starting points</text></g>
+<g transform="rotate(1.1 992 320)"><rect x="836" y="277" width="312" height="86" rx="8" fill="#f3d1e8"/><text x="992" y="326">Skeptics to adopters</text></g>
+<g transform="rotate(-1 992 435)"><rect x="836" y="392" width="312" height="86" rx="8" fill="#dceaff"/><text x="992" y="441">Questions to explore together</text></g>
+</g>
+<rect x="36" y="535" width="1128" height="150" rx="14" fill="#f7f7f3" stroke="#e6e4db"/>
+<text x="64" y="575" font-size="14" font-weight="700" letter-spacing="1.5" fill="#76766f">REMOTE CO-CREATION WORKSHOPS</text>
+<text x="64" y="620" font-family="Georgia, serif" font-size="34" fill="#111111">Credits and tokens, made concrete enough to react to.</text>
+<text x="64" y="655" font-size="17" fill="#3f3f3c">Workshop materials designed in close support of the lead researcher.</text>
+<text x="36" y="742" font-size="14" fill="#76766f">Illustrative board. Client materials and findings are not shown.</text>
+</g></svg>
